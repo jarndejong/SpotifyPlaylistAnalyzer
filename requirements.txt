@@ -1,2 +1,5 @@
+pyyaml
 spotipy
-
+plexapi
+pandas
+matplotlib
