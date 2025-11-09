@@ -1,0 +1,7 @@
+# Spotify ID of playlist to analyze
+playlist_id: "PLAYLIST_ID"
+
+# Optional mapping for more friendly user names
+username_mapping:
+  "1234987292": "Tony"
+  "johnvdberg": "John"
