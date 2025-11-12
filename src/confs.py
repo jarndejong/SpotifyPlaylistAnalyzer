@@ -1,7 +1,7 @@
 import yaml
 
-def load_configuration(path="settings.yaml"):
-    with open(path, "r") as f:
+def load_configuration(path: str) -> dict:
+    with open(path, "r", encoding = "utf-8") as f:
         return yaml.safe_load(f)
 
 
