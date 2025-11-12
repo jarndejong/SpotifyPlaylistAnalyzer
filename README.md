@@ -26,7 +26,7 @@ cd ~
 
 Then, clone this repo by using git:
 '''
-git clone xxxxx
+git clone https://github.com/jarndejong/SpotifyPlaylistAnalyzer.git
 '''
 If you don't have git just download the source files and put it in a folder called 'PlaylistAnalyser'
 
@@ -56,4 +56,4 @@ First, fill in your spotify credentials here:
 
 
 ## Online repository
-The publicly available repository on GitHub (i.e. available [here](example.com); most likely currently viewing this one) is an automated mirror from a private, self-hosted git repository.
+The publicly available repository on GitHub (i.e. available [here](https://github.com/jarndejong/SpotifyPlaylistAnalyzer.git); most likely currently viewing this one) is an automated mirror from a private, self-hosted git repository.
