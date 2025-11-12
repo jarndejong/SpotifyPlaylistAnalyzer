@@ -6,7 +6,7 @@ For every user in the playlist, it determines:
 - The total length of songs added by the user
 - The average length and variance of songs added by the user
 
-Additionally, it calculates the running total and running average as a list.
+Additionally, it creates some pictures of the running totals for the above two things.
 
 ## How to use this tool
 ### Preparations
