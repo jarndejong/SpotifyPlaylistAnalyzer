@@ -1,8 +1,9 @@
-#%%
+"""
+This module contains the functions for API interaction.
+"""
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
-
-import pandas as pd
+from spotipy.exceptions import SpotifyException
 
 from src.confs import credentials
 
@@ -13,7 +14,7 @@ sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
     scope=credentials["scope"],
 ))
 
-def tracks_from_playlist(sp: spotipy.Spotify, playlist_id: str) -> list:
+def tracks_from_playlist(playlist_id: str) -> list:
     '''
     Get a list of all tracks in a Spotify playlist by id.
     '''
@@ -29,7 +30,7 @@ def tracks_from_playlist(sp: spotipy.Spotify, playlist_id: str) -> list:
     
     return tracks
 
-def retrieve_username_mapping(sp: spotipy.Spotify, user_ids: set):
+def retrieve_username_mapping(user_ids: set):
     '''
     Retrieve the usernames from the user_ids, using the spotify API.
     Returns a dictionary mapping ids to names.
@@ -40,25 +41,7 @@ def retrieve_username_mapping(sp: spotipy.Spotify, user_ids: set):
             user_data = sp.user(uid) # type: dict[str, str] | None
             assert user_data is not None
             name = user_data.get("display_name") or uid
-        except Exception:
+        except SpotifyException:
             name = uid  # fallback if lookup fails
         username_mapping[uid] = name
     return username_mapping
-
-
-def add_usernames(sp: spotipy.Spotify, df: pd.DataFrame, username_mapping: dict[str,str] | None = None):
-    '''
-    Add usernames to the dataframe.
-    If username_mapping is None, a mapping is retrieved using retrieve_username_mapping(sp, user_ids = set(df["added_by_id"].dropna()))
-    '''
-    if not username_mapping:
-        username_mapping = retrieve_username_mapping(sp, user_ids = set(df["added_by_id"].dropna()))
-    
-    df["Added by"] = df["added_by_id"].map(username_mapping)
-    # df = df.sort_values(["added_by_id", "added_at"])
-
-    return df
-
-
-
-
