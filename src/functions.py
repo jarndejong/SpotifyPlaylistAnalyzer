@@ -1,6 +1,8 @@
+"""
+This module functions to create and interact with the dataframe containing the tracks.
+"""
 import pandas as pd
 from src.API import retrieve_username_mapping
-import spotipy
 
 def create_dataframe(tracks: list) -> pd.DataFrame:
     '''
@@ -40,6 +42,19 @@ def create_dataframe(tracks: list) -> pd.DataFrame:
 
     # Map added_at column to datetime format.
     df["added_at"] = pd.to_datetime(df["added_at"])
+
+    return df
+
+def add_usernames(df: pd.DataFrame, username_mapping: dict[str,str] | None = None):
+    '''
+    Add usernames to the dataframe.
+    If username_mapping is None, a mapping is retrieved using retrieve_username_mapping(sp, user_ids = set(df["added_by_id"].dropna()))
+    '''
+    if not username_mapping:
+        username_mapping = retrieve_username_mapping(user_ids = set(df["added_by_id"].dropna()))
+    
+    df["Added by"] = df["added_by_id"].map(username_mapping)
+    # df = df.sort_values(["added_by_id", "added_at"])
 
     return df
 
