@@ -1,15 +1,14 @@
 #%%
-from src.API import tracks_from_playlist, add_usernames, sp
-from src.functions import calculate_running_average, calculate_running_total, create_dataframe
+from src.API import tracks_from_playlist
+from src.functions import calculate_running_average, calculate_running_total, create_dataframe, add_usernames
 from src.confs import settings
-
-
+from src.plot import plot_running_total_tracklenth
 #%% Access API
-tracks = tracks_from_playlist(sp, settings["playlist_id"])
+tracks = tracks_from_playlist(settings["playlist_id"])
 
 #%% Dataframe building
 df = create_dataframe(tracks)
-df = add_usernames(sp, df, settings['username_mapping'])
+df = add_usernames(df, settings['username_mapping'])
 df = calculate_running_average(df)
 df = calculate_running_total(df)
 
@@ -18,17 +17,4 @@ df = calculate_running_total(df)
 df["days_since_start"] = (df["added_at"] - df["added_at"].min()).dt.days
 
 #%%
-
-
-
-
-# %%
-# for user, group in df.groupby("Added by"):
-#     plt.plot(group["days_since_start"], group["running_avg_duration_ms"], label=user)
-
-# plt.xlabel("Days since first playlist addition")
-# plt.ylabel("Running average duration (minutes)")
-# plt.title("Running average of added tracks per user")
-# plt.legend()
-# plt.grid(True)
-# plt.show()
+fig = plot_running_total_tracklenth(df)
